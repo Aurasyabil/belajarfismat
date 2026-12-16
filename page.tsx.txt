@@ -1,0 +1,376 @@
+import Link from "next/link";
+import {
+  BookOpen,
+  FunctionSquare,
+  PencilRuler,
+  ClipboardCheck,
+  ArrowRight,
+  Sigma,
+  CheckCircle2,
+  Atom,
+  Zap,
+  Ruler,
+} from "lucide-react";
+import { SectionHeading } from "@/components/site/section-heading";
+import { Math } from "@/components/site/math";
+
+const MENU_CARDS = [
+  {
+    href: "/materi",
+    title: "Materi",
+    description:
+      "Materi lengkap Integrasi dengan penjelasan, rumus, keterangan simbol, dan contoh soal.",
+    Icon: BookOpen,
+    accent: "from-[#0A2342] to-[#102C57]",
+  },
+  {
+    href: "/rumus",
+    title: "Rumus",
+    description:
+      "Kumpulan rumus integral dasar, teknik integrasi, dan rumus terapan siap salin.",
+    Icon: FunctionSquare,
+    accent: "from-[#3DA5D9] to-[#2C7FAB]",
+  },
+  {
+    href: "/latihan",
+    title: "Latihan Soal",
+    description:
+      "Soal latihan bertingkat (mudah, sedang, sulit) dengan pembahasan langkah demi langkah.",
+    Icon: PencilRuler,
+    accent: "from-[#F4A261] to-[#D88641]",
+  },
+  {
+    href: "/kuis",
+    title: "Kuis",
+    description:
+      "Kuis pilihan ganda interaktif dengan skor otomatis, kunci jawaban, dan pembahasan.",
+    Icon: ClipboardCheck,
+    accent: "from-[#0A2342] to-[#1A3D6B]",
+  },
+];
+
+const TOPICS = [
+  {
+    title: "Integrasi",
+    Icon: Sigma,
+    description:
+      "Konsep dasar integral tentu dan tak tentu, sifat linearitas, Teorema Dasar Kalkulus, teknik substitusi, integrasi parsial (LIATE), serta penerapan dalam mekanika, usaha, energi, dan momen inersia.",
+    points: [
+      "Integral sebagai anti-turunan",
+      "Teorema Dasar Kalkulus",
+      "Substitusi & integrasi parsial",
+      "Aplikasi fisika: usaha, energi, pusat massa",
+    ],
+  },
+  {
+    title: "Teknik Integrasi",
+    Icon: Ruler,
+    description:
+      "Strategi menyelesaikan integral yang tidak bisa diselesaikan langsung dengan aturan dasar: substitusi variabel, integrasi parsial, pecahan parsial, dan substitusi trigonometri untuk bentuk akar kuadrat.",
+    points: [
+      "Substitusi variabel $u = g(x)$",
+      "Integrasi parsial & strategi LIATE",
+      "Pecahan parsial",
+      "Substitusi trigonometri",
+    ],
+  },
+];
+
+const LEARNING_GOALS = [
+  "Memahami konsep integral sebagai anti-turunan dan limit jumlah Riemann.",
+  "Menguasai teknik integrasi: substitusi, parsial, dan strategi LIATE.",
+  "Menerapkan Teorema Dasar Kalkulus untuk menghitung integral tentu.",
+  "Menghitung luas, volume, dan panjang busur dengan integral.",
+  "Menghubungkan integral dengan penerapan fisika: usaha, energi, pusat massa, dan momen inersia.",
+  "Menyelesaikan soal latihan dan kuis untuk mengukur pemahaman.",
+];
+
+const APPLICATIONS = [
+  { Icon: Atom, label: "Mekanika" },
+  { Icon: Zap, label: "Elektromagnetika" },
+  { Icon: Ruler, label: "Geometri & Energi" },
+];
+
+export default function HomePage() {
+  return (
+    <>
+      {/* HERO */}
+      <section className="hero-gradient relative overflow-hidden text-white">
+        <div className="absolute inset-0 opacity-30 [background:radial-gradient(circle_at_20%_20%,rgba(255,255,255,0.18),transparent_40%)]" />
+        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+          <div className="grid items-center gap-10 lg:grid-cols-2">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#B8D4F0] backdrop-blur">
+                <Sigma className="h-3.5 w-3.5" />
+                Mata Kuliah Wajib — Program Studi Fisika
+              </span>
+              <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+                Fisika Matematika 2
+              </h1>
+              <p className="mt-4 text-lg font-medium text-[#B8D4F0] sm:text-xl">
+                Media Pembelajaran Interaktif untuk Mahasiswa Fisika
+              </p>
+              <p className="mt-6 max-w-xl text-sm leading-relaxed text-white/80 sm:text-base">
+                Pelajari integrasi dengan materi lengkap, kumpulan rumus siap
+                salin, latihan soal bertingkat, dan kuis interaktif — semua
+                dalam satu tempat.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  href="/materi"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#F4A261] px-5 py-3 text-sm font-semibold text-[#0A2342] shadow-lg transition-transform hover:scale-[1.02]"
+                >
+                  Mulai Belajar
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href="/kuis"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur transition-colors hover:bg-white/20"
+                >
+                  <ClipboardCheck className="h-4 w-4" />
+                  Coba Kuis
+                </Link>
+              </div>
+
+              <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-white/70">
+                {APPLICATIONS.map(({ Icon, label }) => (
+                  <span key={label} className="inline-flex items-center gap-2">
+                    <Icon className="h-4 w-4 text-[#3DA5D9]" />
+                    {label}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Decorative math card */}
+            <div className="relative hidden lg:block">
+              <div className="absolute -inset-4 rounded-3xl bg-white/5 blur-2xl" />
+              <div className="relative rounded-3xl border border-white/15 bg-white/10 p-8 backdrop-blur-md">
+                <p className="text-xs font-semibold uppercase tracking-widest text-[#B8D4F0]">
+                  Sorotan Rumus
+                </p>
+                <div className="mt-4 space-y-4">
+                  <div className="rounded-2xl bg-white/95 p-4 text-[#0A2342] shadow-md">
+                    <p className="text-xs font-medium text-[#4B5C73]">
+                      Teorema Dasar Kalkulus
+                    </p>
+                    <div className="mt-2 text-center text-lg">
+                      <Math display expression={"\\int_a^b f(x)\\,dx = F(b) - F(a)"} />
+                    </div>
+                  </div>
+                  <div className="rounded-2xl bg-white/95 p-4 text-[#0A2342] shadow-md">
+                    <p className="text-xs font-medium text-[#4B5C73]">
+                      Integrasi Parsial
+                    </p>
+                    <div className="mt-2 text-center text-lg">
+                      <Math
+                        display
+                        expression={"\\int u\\,dv = uv - \\int v\\,du"}
+                      />
+                    </div>
+                  </div>
+                  <div className="rounded-2xl bg-white/95 p-4 text-[#0A2342] shadow-md">
+                    <p className="text-xs font-medium text-[#4B5C73]">
+                      Aturan Pangkat
+                    </p>
+                    <div className="mt-2 text-center text-lg">
+                      <Math display expression={"\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C"} />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* INTRO PARAGRAPHS */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+          <SectionHeading
+            eyebrow="Tentang Mata Kuliah"
+            title="Apa itu Fisika Matematika 2?"
+            description="Mata kuliah ini melanjutkan Fisika Matematika 1 dan menjadi fondasi matematika untuk cabang fisika lanjutan."
+          />
+          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            <div className="space-y-4 text-sm leading-relaxed text-[#4B5C73] sm:text-base">
+              <p>
+                <strong className="text-[#0A2342]">Fisika Matematika 2</strong>{" "}
+                adalah lanjutan dari Fisika Matematika 1, membahas tools
+                matematika lanjutan untuk fisika: integral tentu &amp; tak tentu,
+                teknik substitusi dan parsial, transformasi integral, deret,
+                persamaan diferensial parsial, dan fungsi ortogonal.
+              </p>
+              <p>
+                Mata kuliah ini menjadi fondasi penting untuk elektromagnetika,
+                mekanika kuantum, dan fisika teoretis. Pemahaman yang kuat atas
+                integral akan memudahkan Anda menurunkan persamaan gerak,
+                menghitung usaha dan energi, hingga menentukan pusat massa dan
+                momen inersia.
+              </p>
+            </div>
+            <div className="space-y-4 text-sm leading-relaxed text-[#4B5C73] sm:text-base">
+              <p>
+                Website ini berisi <strong className="text-[#0A2342]">materi</strong>{" "}
+                yang disusun rapi per topik, <strong className="text-[#0A2342]">kumpulan rumus</strong>{" "}
+                yang bisa disalin dengan satu klik, <strong className="text-[#0A2342]">latihan soal</strong>{" "}
+                dengan pembahasan langkah demi langkah, dan{" "}
+                <strong className="text-[#0A2342]">kuis pilihan ganda</strong>{" "}
+                interaktif untuk mengukur pemahaman.
+              </p>
+              <p>
+                Seluruh rumus ditampilkan menggunakan KaTeX agar tampilannya rapi
+                dan mudah dibaca, baik di laptop maupun ponsel. Selamat belajar!
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* MENU CARDS */}
+      <section className="section-gradient">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+          <SectionHeading
+            eyebrow="Eksplorasi"
+            title="Empat Pintu Masuk Belajar"
+            description="Pilih jalur belajar yang paling sesuai dengan kebutuhan Anda: baca materi, hafalkan rumus, latih soal, atau uji pemahaman lewat kuis."
+            align="center"
+          />
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {MENU_CARDS.map(({ href, title, description, Icon, accent }) => (
+              <Link
+                key={href}
+                href={href}
+                className="group flex h-full flex-col rounded-2xl border border-[#DCE7F3] bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
+              >
+                <div
+                  className={`flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br ${accent} text-white shadow-md`}
+                >
+                  <Icon className="h-6 w-6" />
+                </div>
+                <h3 className="mt-4 text-lg font-bold text-[#0A2342]">{title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-[#4B5C73]">
+                  {description}
+                </p>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#3DA5D9] transition-transform group-hover:translate-x-0.5">
+                  Buka
+                  <ArrowRight className="h-4 w-4" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* TOPICS */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+          <SectionHeading
+            eyebrow="Topik yang Dipelajari"
+            title="Dua Topik Utama"
+            description="Mata kuliah ini menekankan konsep integrasi dan teknik-teknik penyelesaiannya yang saling melengkapi."
+          />
+          <div className="mt-10 grid gap-6 lg:grid-cols-2">
+            {TOPICS.map(({ title, description, Icon, points }) => (
+              <article
+                key={title}
+                className="flex flex-col rounded-2xl border border-[#DCE7F3] bg-white p-7 shadow-sm"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E6F0FF] text-[#0A2342]">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <h3 className="text-xl font-bold text-[#0A2342]">{title}</h3>
+                </div>
+                <p className="mt-4 text-sm leading-relaxed text-[#4B5C73] sm:text-base">
+                  {description}
+                </p>
+                <ul className="mt-5 space-y-2">
+                  {points.map((p) => (
+                    <li key={p} className="flex items-start gap-2 text-sm text-[#0A2342]">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#3DA5D9]" />
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href="/materi/integrasi"
+                  className="mt-6 inline-flex items-center gap-1.5 self-start rounded-lg border border-[#0A2342] px-4 py-2 text-sm font-semibold text-[#0A2342] transition-colors hover:bg-[#0A2342] hover:text-white"
+                >
+                  Lihat Materi
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* LEARNING GOALS */}
+      <section className="section-gradient">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+          <div className="grid gap-10 lg:grid-cols-3">
+            <div className="lg:col-span-1">
+              <SectionHeading
+                eyebrow="Target Belajar"
+                title="Tujuan Pembelajaran"
+                description="Setelah menyelesaikan mata kuliah ini, mahasiswa diharapkan mampu mencapai kompetensi berikut."
+              />
+            </div>
+            <div className="lg:col-span-2">
+              <ul className="grid gap-3 sm:grid-cols-2">
+                {LEARNING_GOALS.map((goal, i) => (
+                  <li
+                    key={goal}
+                    className="flex items-start gap-3 rounded-xl border border-[#DCE7F3] bg-white p-4 shadow-sm"
+                  >
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#0A2342] text-xs font-bold text-white">
+                      {i + 1}
+                    </span>
+                    <span className="text-sm leading-relaxed text-[#0A2342]">{goal}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+          <div className="relative overflow-hidden rounded-3xl bg-[#0A2342] p-8 sm:p-12">
+            <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[#3DA5D9]/30 blur-3xl" />
+            <div className="absolute -bottom-10 -left-10 h-40 w-40 rounded-full bg-[#F4A261]/30 blur-3xl" />
+            <div className="relative flex flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between">
+              <div>
+                <h2 className="text-2xl font-bold text-white sm:text-3xl">
+                  Siap menguasai Fisika Matematika 2?
+                </h2>
+                <p className="mt-2 max-w-2xl text-sm text-white/80 sm:text-base">
+                  Mulai dari materi, hafalkan rumus, latih soal, lalu uji
+                  diri Anda dengan kuis interaktif. Semua tersedia gratis di sini.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  href="/materi"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#F4A261] px-5 py-3 text-sm font-semibold text-[#0A2342] shadow-md transition-transform hover:scale-[1.02]"
+                >
+                  Mulai Materi
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href="/latihan"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/30 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                >
+                  Latihan Soal
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

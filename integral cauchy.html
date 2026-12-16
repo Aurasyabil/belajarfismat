@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Materi Interaktif — Integral Cauchy</title>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<script>
+(function () {
+  function texToReadable(s) {
+    return s
+      .replace(/\\oint/g, '∮').replace(/\\int/g, '∫')
+      .replace(/\\pi/g, 'π').replace(/\\leq/g, '≤').replace(/\\geq/g, '≥')
+      .replace(/\\cdot/g, '·').replace(/\\,|\\;/g, ' ')
+      .replace(/\\quad/g, '   ').replace(/\\Rightarrow/g, '⇒')
+      .replace(/\\boxed\{([^{}]*)\}/g, '【$1】')
+      .replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, '($1)/($2)')
+      .replace(/\\left/g, '').replace(/\\right/g, '')
+      .replace(/\^\{([^{}]*)\}/g, '^($1)')
+      .replace(/_\{([^{}]*)\}/g, '_($1)')
+      .replace(/\\([a-zA-Z]+)/g, '$1')
+      .replace(/[{}]/g, '');
+  }
+  function fallbackMath() {
+    if (window.MathJax && window.MathJax.typesetPromise) return;
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    var nodes = [], n;
+    while ((n = walker.nextNode())) {
+      if (/\$/.test(n.nodeValue)) nodes.push(n);
+    }
+    nodes.forEach(function (node) {
+      node.nodeValue = node.nodeValue.replace(/\$\$([\s\S]+?)\$\$|\$([^$]+)\$/g,
+        function (_, display, inline) {
+          return texToReadable(display || inline);
+        });
+    });
+    document.querySelectorAll('.formula').forEach(function (el) {
+      el.classList.add('math-fallback');
+    });
+  }
+  window.addEventListener('load', function () {
+    setTimeout(fallbackMath, 6500);
+  });
+  window.addEventListener('mathjax-failed', fallbackMath);
+  var mj = document.querySelector('script[src*="mathjax"]');
+  if (mj) mj.addEventListener('error', fallbackMath);
+})();
+</script>
+
+<style>
+:root{--bg:#101426;--panel:#191f39;--panel2:#222b4c;--ink:#f0f2ff;--muted:#b0b8d8;--a:#8b72ff;--b:#43d9c5;--ok:#54dfa2;--bad:#ff788d;--line:rgba(255,255,255,.1);--r:18px}
+*{box-sizing:border-box}body{margin:0;padding:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:radial-gradient(900px 500px at 0% 0%,#30265d 0,transparent 60%),radial-gradient(900px 500px at 100% 0%,#123e4b 0,transparent 55%),var(--bg);line-height:1.6}.wrap{max-width:980px;margin:auto;padding:clamp(14px,3vw,28px)}.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 18px 40px #0006}.hero{padding:26px;background:linear-gradient(120deg,#8b72ff33,#43d9c522);border-bottom:1px solid var(--line)}.badge{display:inline-block;color:var(--b);font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;border:1px solid #43d9c566;border-radius:99px;padding:5px 11px}.hero h1{font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.2;margin:12px 0 7px}.hero p,.muted{color:var(--muted)}.tabs{display:flex;flex-wrap:wrap;gap:7px;padding:12px;border-bottom:1px solid var(--line);background:#0002}.tab{flex:1 1 170px;border:1px solid var(--line);border-radius:11px;padding:11px 9px;background:transparent;color:var(--muted);font-weight:700;cursor:pointer}.tab.active{background:linear-gradient(90deg,var(--a),var(--b));color:#101426;border-color:transparent}.panels{padding:clamp(15px,3vw,27px)}.panel{display:none}.panel.active{display:block}h2{font-size:1.3rem;margin:0 0 14px}h2:before{content:'';display:inline-block;width:5px;height:22px;border-radius:5px;background:linear-gradient(var(--a),var(--b));vertical-align:middle;margin-right:10px}h3{margin:23px 0 7px}.formula,.callout,.question{border:1px solid var(--line);border-radius:13px;padding:14px;margin:12px 0;background:#0002;overflow-x:auto}.formula{border-left:4px solid var(--b)}.tag{display:block;color:var(--b);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px}.callout{border-left:4px solid var(--a)}.callout.warn{border-left-color:#ffbd62}.callout.ok{border-left-color:var(--ok)}.chip{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 8px;font-size:12px;color:var(--muted)}.solution{display:none;border-top:1px dashed var(--line);margin-top:12px;padding-top:12px}.solution.open{display:block}.toggle,.btn{border:1px solid var(--line);border-radius:10px;padding:9px 13px;color:var(--ink);font-weight:700;background:#ffffff10;cursor:pointer}.btn{background:linear-gradient(90deg,var(--a),var(--b));color:#101426}.opts{display:grid;gap:8px;margin-top:12px}.opt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#ffffff08;cursor:pointer}.opt.correct{border-color:var(--ok);background:#54dfa222}.opt.wrong{border-color:var(--bad);background:#ff788d22}.key{width:26px;height:26px;display:grid;place-items:center;border-radius:7px;background:#ffffff18;font-weight:800}.feedback{margin-top:8px;color:var(--muted)}.good{color:var(--ok)}.bad{color:var(--bad)}.score{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:15px;margin-top:18px}footer{text-align:center;color:var(--muted);font-size:12px;padding:18px 5px}@media(max-width:600px){.tab{flex-basis:calc(50% - 7px)}.hero{padding:19px}}
+</style>
+</head>
+<body><div class="wrap"><main class="card">
+<header class="hero"><span class="badge">✦ Materi Interaktif</span><h1>Teorema dan Rumus Integral Cauchy</h1><p>Materi • Rumus • Latihan Soal + Penyelesaian • 5 Soal Pilihan Ganda</p></header>
+<nav class="tabs"><button class="tab active" data-tab="materi">1. Materi</button><button class="tab" data-tab="rumus">2. Rumus</button><button class="tab" data-tab="latihan">3. Latihan Soal</button><button class="tab" data-tab="kuis">4. Pilihan Ganda</button></nav>
+<div class="panels">
+<section class="panel active" id="panel-materi">
+<h2>Materi Integral Cauchy</h2>
+<p>Dalam analisis kompleks, integral Cauchy membahas integral fungsi kompleks sepanjang suatu kurva tertutup. Dua hasil penting yang sering digunakan adalah <strong>Teorema Integral Cauchy</strong> dan <strong>Rumus Integral Cauchy</strong>.</p>
+<h3>A. Integral Garis pada Bidang Kompleks</h3><p>Misalkan kurva $C$ dinyatakan oleh $z=z(t)$, dengan $a\leq t\leq b$. Integral fungsi kompleks $f(z)$ sepanjang kurva tersebut didefinisikan sebagai:</p>
+<div class="formula"><span class="tag">Definisi integral garis</span>$$\int_C f(z)\,dz=\int_a^b f(z(t))z'(t)\,dt$$</div>
+<p>Nilai integral dipengaruhi oleh fungsi yang diintegralkan, lintasan kurva, dan arah orientasi lintasan.</p>
+<h3>B. Teorema Integral Cauchy</h3><p>Jika $f(z)$ analitik pada suatu daerah yang memuat kurva tertutup sederhana $C$ beserta seluruh titik di dalamnya, maka integral $f(z)$ sepanjang kurva tertutup tersebut bernilai nol.</p>
+<div class="formula"><span class="tag">Teorema Integral Cauchy</span>$$\oint_C f(z)\,dz=0$$</div>
+<div class="callout"><strong>Makna:</strong> Jika fungsi analitik di seluruh bagian dalam dan pada lintasan tertutup, maka integral kelilingnya sama dengan nol.</div>
+<h3>C. Rumus Integral Cauchy</h3><p>Jika $f(z)$ analitik pada dan di dalam kurva tertutup sederhana positif $C$, dan titik $a$ berada di dalam $C$, maka:</p>
+<div class="formula"><span class="tag">Rumus Integral Cauchy</span>$$\oint_C\frac{f(z)}{z-a}\,dz=2\pi i\,f(a)$$</div>
+<p>Rumus ini memungkinkan kita menghitung integral dengan mengetahui nilai fungsi di titik $a$, tanpa harus menghitung integral garis secara langsung.</p>
+<h3>D. Rumus Integral Cauchy untuk Turunan</h3><p>Rumus ini digunakan ketika penyebut memiliki pangkat lebih dari satu. Untuk $n=0,1,2,\ldots$:</p>
+<div class="formula"><span class="tag">Rumus turunan ke-n</span>$$f^{(n)}(a)=\frac{n!}{2\pi i}\oint_C\frac{f(z)}{(z-a)^{n+1}}\,dz$$</div>
+<p>Dengan kata lain, integralnya dapat ditulis sebagai:</p><div class="formula">$$\oint_C\frac{f(z)}{(z-a)^{n+1}}\,dz=\frac{2\pi i}{n!}f^{(n)}(a)$$</div>
+<div class="callout warn"><strong>Hal yang perlu diperhatikan:</strong><ul><li>Fungsi $f(z)$ harus analitik pada dan di dalam kurva.</li><li>Titik $a$ harus berada di dalam kurva $C$.</li><li>Orientasi positif berarti kurva dilalui berlawanan arah jarum jam.</li><li>Pastikan pangkat penyebut sesuai dengan rumus yang digunakan.</li></ul></div>
+<h3>E. Perbedaan Teorema dan Rumus Integral Cauchy</h3><div class="formula"><strong>Teorema Integral Cauchy:</strong> tidak ada singularitas di dalam kurva, sehingga integral tertutup bernilai nol.</div><div class="formula"><strong>Rumus Integral Cauchy:</strong> terdapat bentuk khusus $1/(z-a)$ dengan titik $a$ di dalam kurva, sehingga integral ditentukan oleh $f(a)$.</div>
+</section>
+<section class="panel" id="panel-rumus"><h2>Rumus yang Digunakan</h2>
+<div class="formula"><span class="tag">1. Integral garis kompleks</span>$$\int_C f(z)\,dz=\int_a^b f(z(t))z'(t)\,dt$$</div>
+<div class="formula"><span class="tag">2. Teorema Integral Cauchy</span>$$\oint_C f(z)\,dz=0$$</div>
+<div class="formula"><span class="tag">3. Rumus Integral Cauchy</span>$$\oint_C\frac{f(z)}{z-a}\,dz=2\pi i f(a)$$</div>
+<div class="formula"><span class="tag">4. Rumus Cauchy untuk turunan pertama</span>$$\oint_C\frac{f(z)}{(z-a)^2}\,dz=2\pi i f'(a)$$</div>
+<div class="formula"><span class="tag">5. Rumus Cauchy untuk turunan ke-n</span>$$\oint_C\frac{f(z)}{(z-a)^{n+1}}\,dz=\frac{2\pi i}{n!}f^{(n)}(a)$$</div>
+<div class="formula"><span class="tag">6. Turunan fungsi polinomial</span>$$f(z)=z^m\quad\Rightarrow\quad f'(z)=mz^{m-1}$$</div>
+<div class="callout ok"><strong>Tips memilih rumus:</strong><ul><li>Penyebut $(z-a)$ → gunakan rumus Integral Cauchy biasa.</li><li>Penyebut $(z-a)^2$ → gunakan turunan pertama.</li><li>Penyebut $(z-a)^{n+1}$ → gunakan turunan ke-$n$.</li><li>Jika integran seluruhnya analitik di dalam dan pada kurva tertutup → periksa Teorema Integral Cauchy.</li></ul></div>
+</section>
+<section class="panel" id="panel-latihan"><h2>Latihan Soal + Penyelesaian</h2><p class="muted">Tekan tombol untuk melihat langkah penyelesaian setiap soal.</p>
+<div class="question"><strong>1. Tentukan nilai integral</strong> $$\oint_C\frac{z^2+1}{z-2}\,dz$$ dengan $C:|z|=3$ berorientasi positif.<br><button class="toggle">Tunjukkan Penyelesaian</button><div class="solution"><p>Gunakan Rumus Integral Cauchy dengan $f(z)=z^2+1$ dan $a=2$. Titik $a=2$ berada di dalam $|z|=3$.</p>$$\oint_C\frac{f(z)}{z-2}\,dz=2\pi i f(2)$$$$=2\pi i(2^2+1)=2\pi i(5)$$$$\boxed{10\pi i}$$</div></div>
+<div class="question"><strong>2. Hitung integral</strong> $$\oint_C\frac{e^z}{z-i}\,dz$$ jika $C:|z|=2$ berorientasi positif.<br><button class="toggle">Tunjukkan Penyelesaian</button><div class="solution"><p>Ambil $f(z)=e^z$ dan $a=i$. Karena $|i|=1<2$, titik $i$ berada di dalam kurva.</p>$$\oint_C\frac{e^z}{z-i}\,dz=2\pi i e^i$$$$\boxed{2\pi i e^i}$$</div></div>
+<div class="question"><strong>3. Hitung integral</strong> $$\oint_C\frac{z^3+2z}{(z-1)^2}\,dz$$ dengan $C:|z|=2$ berorientasi positif.<br><button class="toggle">Tunjukkan Penyelesaian</button><div class="solution"><p>Karena penyebut berpangkat dua, gunakan rumus Cauchy turunan pertama. $f(z)=z^3+2z$, sehingga $f'(z)=3z^2+2$.</p>$$f'(1)=3(1)^2+2=5$$$$\oint_C\frac{f(z)}{(z-1)^2}\,dz=2\pi i f'(1)$$$$\boxed{10\pi i}$$</div></div>
+<div class="question"><strong>4. Tentukan nilai</strong> $$\oint_C\frac{z^2+4}{z-3}\,dz$$ jika $C:|z|=2$.<br><button class="toggle">Tunjukkan Penyelesaian</button><div class="solution"><p>Fungsi $z^2+4$ analitik, tetapi titik $a=3$ berada di luar kurva karena $|3|>2$. Integran analitik pada dan di dalam kurva, sehingga gunakan Teorema Integral Cauchy.</p>$$\boxed{\oint_C\frac{z^2+4}{z-3}\,dz=0}$$</div></div>
+<div class="question"><strong>5. Hitung integral</strong> $$\oint_C\frac{z^4+1}{(z-i)^3}\,dz$$ dengan $C:|z|=2$ berorientasi positif.<br><button class="toggle">Tunjukkan Penyelesaian</button><div class="solution"><p>Pangkat penyebut tiga berarti menggunakan turunan kedua, yaitu $n=2$. Ambil $f(z)=z^4+1$, maka $f''(z)=12z^2$.</p>$$f''(i)=12i^2=-12$$$$\oint_C\frac{f(z)}{(z-i)^3}\,dz=\frac{2\pi i}{2!}f''(i)$$$$=\pi i(-12)$$$$\boxed{-12\pi i}$$</div></div>
+</section>
+<section class="panel" id="panel-kuis"><h2>5 Soal Pilihan Ganda</h2><p class="muted">Pilih satu jawaban pada setiap soal. Jawaban akan langsung diperiksa dan skor dihitung otomatis.</p><div id="quiz"></div><div class="score"><strong>Skor: <span id="score">0</span> / 5</strong><div><button class="toggle" id="reset">Reset</button> <button class="btn" id="reveal">Tampilkan Kunci</button></div></div></section>
+</div></main><footer>Materi Interaktif — Teorema dan Rumus Integral Cauchy • Dibuat untuk pembelajaran • Responsif untuk ponsel dan komputer.</footer></div>
+<script>
+const tabs=document.querySelectorAll('.tab');tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));t.classList.add('active');document.getElementById('panel-'+t.dataset.tab).classList.add('active');if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise();}));
+document.querySelectorAll('.toggle').forEach(b=>{if(b.id==='reset'||b.id==='reveal')return;b.addEventListener('click',()=>{const s=b.nextElementSibling;s.classList.toggle('open');b.textContent=s.classList.contains('open')?'Sembunyikan Penyelesaian':'Tunjukkan Penyelesaian';if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise();});});
+const questions=[
+{q:'Jika f(z) analitik pada dan di dalam kurva tertutup sederhana C, menurut Teorema Integral Cauchy nilai integral tertutupnya adalah ...',o:['0','1','2πi','Tidak dapat ditentukan'],a:0,e:'Teorema Integral Cauchy menyatakan bahwa integral fungsi yang analitik pada dan di dalam kurva tertutup sederhana bernilai nol.'},
+{q:'Rumus Integral Cauchy untuk penyebut (z − a) adalah ...',o:['∮f(z)dz = 0','∮ f(z)/(z−a) dz = 2πif(a)','∮ f(z)/(z−a)² dz = 2πif(a)','∮ f(z)dz = f(a)'],a:1,e:'Rumus Integral Cauchy biasa menghasilkan 2πi dikalikan nilai fungsi di titik a.'},
+{q:'Pada integral ∮ f(z)/(z−a)² dz, rumus yang digunakan melibatkan ...',o:['f(a)','f′(a)','f″(a)','f‴(a)'],a:1,e:'Pangkat penyebut dua sesuai rumus Cauchy turunan pertama, yaitu 2πi f′(a).'},
+{q:'Jika f(z)=z³+1, maka f′(1) adalah ...',o:['1','2','3','4'],a:2,e:'Turunannya f′(z)=3z². Maka f′(1)=3.'},
+{q:'Titik a dapat digunakan dalam Rumus Integral Cauchy apabila ...',o:['Berada di luar kurva','Berada di dalam kurva','Harus sama dengan nol','Berada pada kurva'],a:1,e:'Rumus Integral Cauchy mensyaratkan titik a berada di dalam kurva C dan fungsi f analitik pada serta di dalam kurva.'}
+];
+const quiz=document.getElementById('quiz'),state=questions.map(()=>null);function render(){quiz.innerHTML='';questions.forEach((q,i)=>{const box=document.createElement('div');box.className='question';box.innerHTML=`<strong>${i+1}. ${q.q}</strong><div class="opts">${q.o.map((v,j)=>`<div class="opt" data-i="${i}" data-j="${j}"><span class="key">${'ABCD'[j]}</span><span>${v}</span></div>`).join('')}</div><div class="feedback" id="fb${i}"></div>`;quiz.appendChild(box);});quiz.querySelectorAll('.opt').forEach(el=>el.addEventListener('click',()=>{const i=+el.dataset.i,j=+el.dataset.j;if(state[i]!==null)return;state[i]=j;show(i,j);}));if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise();}
+function show(i,j){const q=questions[i];quiz.querySelectorAll(`.opt[data-i="${i}"]`).forEach(el=>{const k=+el.dataset.j;if(k===q.a)el.classList.add('correct');else if(k===j)el.classList.add('wrong');});const fb=document.getElementById('fb'+i);fb.className='feedback '+(j===q.a?'good':'bad');fb.textContent=(j===q.a?'✓ Benar. ':'✗ Belum tepat. ')+q.e;document.getElementById('score').textContent=state.reduce((s,v,k)=>s+(v===questions[k].a?1:0),0);}
+document.getElementById('reset').addEventListener('click',()=>{state.fill(null);document.getElementById('score').textContent='0';render();});document.getElementById('reveal').addEventListener('click',()=>{questions.forEach((q,i)=>{if(state[i]===null){state[i]=q.a;show(i,q.a);}});});render();
+</script></body></html>
